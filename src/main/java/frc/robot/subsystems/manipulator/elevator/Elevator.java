@@ -46,11 +46,18 @@ public class Elevator extends SubsystemBase {
     Logger.processInputs("Elevator", elevatorInputs);
     mechanismElevator.setLength(elevatorInputs.positionMeters);
     Logger.recordOutput("Elevator/Mechanism", mechanism);
+
+    tunedP.updateIfChanged();
+    tunedI.updateIfChanged();
+    Logger.recordOutput("Elevator/Tuned/numbersTuned", numbersTuned);
+    Logger.recordOutput("Elevator/Tuned/kP", tunedP.get());
+    Logger.recordOutput("Elevator/Tuned/kI", tunedI.get());
+    Logger.recordOutput("Elevator/Tuned/kD", tunedD.get());
   }
 
   /** Runs the elevator at the desired velocity. */
   public void runClosedLoop(double meters) {
-    Logger.recordOutput("Elevator/SetpointMeters", meters);
+    Logger.recordOutput("Elevator/SetpointMeters", Meters.of(meters));
     elevatorIO.setGoalPosition(meters);
   }
 

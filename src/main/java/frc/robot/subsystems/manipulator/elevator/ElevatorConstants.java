@@ -14,6 +14,8 @@
 package frc.robot.subsystems.manipulator.elevator;
 
 import edu.wpi.first.math.system.plant.DCMotor;
+import frc.robot.util.TunableDouble;
+import org.littletonrobotics.junction.networktables.LoggedNetworkNumber;
 
 public class ElevatorConstants {
   public static final double maxV = 10;
@@ -49,4 +51,21 @@ public class ElevatorConstants {
   public static final double simKv = 0.05;
   public static final double simKa = 0.001;
   public static final double simKg = 0.0098;
+  public static int numbersTuned = 0;
+  public static final TunableDouble tunedP =
+      new TunableDouble(
+          (value) -> {
+            numbersTuned++;
+          },
+          "Elevator/tunedP",
+          simKp);
+  public static final TunableDouble tunedI =
+      new TunableDouble(
+          (value) -> {
+            numbersTuned++;
+          },
+          "Elevator/tunedI",
+          0.0);
+  public static final LoggedNetworkNumber tunedD =
+      new LoggedNetworkNumber("/Tuning/Elevator/tunedD", simKd);
 }
